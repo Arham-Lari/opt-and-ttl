@@ -36,7 +36,11 @@ app.post('/otp/verify',async(req,res)=>{
     res.json({messsage:"Otp verified successfully"});
 })
 
-app.get('/otp/phone/ttl',async(req,res)=>{
+app.get('/otp/:phone/ttl',async(req,res)=>{
    const ttl = await redis.ttl(otpkey(req.params.phone));
    res.json({ttl});
+})
+
+app.listen(3000,()=>{
+    console.log("the app is listening on the port : ",3000);
 })
