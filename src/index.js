@@ -35,3 +35,8 @@ app.post('/otp/verify',async(req,res)=>{
     await redis.del(otpkey(phone));
     res.json({messsage:"Otp verified successfully"});
 })
+
+app.get('/otp/phone/ttl',async(req,res)=>{
+   const ttl = await redis.ttl(otpkey(req.params.phone));
+   res.json({ttl});
+})
